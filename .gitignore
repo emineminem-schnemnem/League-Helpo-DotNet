@@ -1,0 +1,46 @@
+# Build artifacts
+bin/
+obj/
+*.userprefs
+*.csproj.user
+*.vspscc
+.vs/
+*.suo
+*.user
+
+# User-specific settings
+*.cache
+*.pidb
+*.sln.docstates
+
+# IDE-specific
+.idea/
+.vscode/
+.vs/
+*.njsproj
+project.lock.json
+artifacts/
+
+# Environment and secrets
+.env
+.env.local
+.settings/
+
+# NuGet
+packages.lock.json
+
+# Temporary files
+*.tmp
+*.temp
+Dockerfile.tmp
+
+# Logs
+*.log
+*.txt
+
+# Solution-level ignores (if applicable)
+**.dll
+**.pdb
+*.deps.json
+**.json.bak
+*.nupkg

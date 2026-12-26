@@ -1,0 +1,68 @@
+<UserControl x:Class="LeagueHelpoWithDotnet.Views.WebTabView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Background="{StaticResource BgDeepBrush}">
+    <UserControl.Resources>
+        <BooleanToVisibilityConverter x:Key="ToVisibility" />
+    </UserControl.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="38" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <!-- The line is drawn first, so the active sub-tab covers it -->
+        <Border Background="{StaticResource BgPanelBrush}"
+                BorderBrush="{StaticResource BorderBrush}" BorderThickness="0,0,0,1" />
+
+        <DockPanel>
+            <Button DockPanel.Dock="Right" VerticalAlignment="Center" Margin="4,0,12,0"
+                    Style="{StaticResource ReloadButton}" ToolTip="Reload page" Click="Reload_Click">
+                <Path Width="13" Height="13" StrokeThickness="1.3"
+                      Data="M11.5,6.5 A5,5 0 1 1 9.5,2.5 M9.5,0 L9.5,3 L6.5,3"
+                      Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+            </Button>
+
+            <Button DockPanel.Dock="Right" VerticalAlignment="Center" Margin="4,0,0,0"
+                    Style="{StaticResource ReloadButton}" ToolTip="Back to start page (Ctrl+R)" Click="Reset_Click">
+                <Path Width="13" Height="13" StrokeThickness="1.3"
+                      Data="M1,6.5 L6.5,1.5 L12,6.5 M2.5,5.5 V11.5 H10.5 V5.5"
+                      Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+            </Button>
+
+            <ScrollViewer HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="Disabled"
+                          Padding="6,5,6,0" Focusable="False" PreviewMouseWheel="Strip_MouseWheel">
+                <ItemsControl ItemsSource="{Binding SubTabs}" Focusable="False">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <StackPanel Orientation="Horizontal" />
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Button Style="{StaticResource SubTab}"
+                                    Command="{Binding DataContext.SelectCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                    CommandParameter="{Binding}">
+                                <DockPanel>
+                                    <Button DockPanel.Dock="Right" Margin="5,0,0,0" VerticalAlignment="Center"
+                                            Style="{StaticResource SubTabClose}"
+                                            Visibility="{Binding DataContext.CanClose, Converter={StaticResource ToVisibility}, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                            Command="{Binding DataContext.CloseCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                            CommandParameter="{Binding}">
+                                        <Path Width="7" Height="7" StrokeThickness="1" Data="M0,0 L7,7 M7,0 L0,7"
+                                              Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                                    </Button>
+                                    <TextBlock Text="{Binding Title}" TextTrimming="CharacterEllipsis"
+                                               VerticalAlignment="Center" />
+                                </DockPanel>
+                            </Button>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </ScrollViewer>
+        </DockPanel>
+
+        <Grid Grid.Row="1" x:Name="Pages" />
+    </Grid>
+</UserControl>

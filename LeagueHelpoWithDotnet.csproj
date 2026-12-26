@@ -1,0 +1,39 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
+    <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.4443.33" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="Assets\" />
+    <Folder Include="ViewModels\" />
+  </ItemGroup>
+	
+	<PropertyGroup>
+		<Version>2.1.0</Version>
+		<Product>League-Helpo-dotNET</Product>
+		<AssemblyTitle>League-Helpo-dotNET</AssemblyTitle>
+		<Description>League-Helpo</Description>
+		<Authors>Dennis Grömer</Authors>
+		<Company>Dennis Grömer</Company>
+		<ApplicationIcon>Themes\icon2.ico</ApplicationIcon>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<Resource Include="Assets\Fonts\*.ttf" />
+	</ItemGroup>
+
+	<ItemGroup>
+	  <Content Include="Themes\icon2.ico" />
+	</ItemGroup>
+	
+</Project>

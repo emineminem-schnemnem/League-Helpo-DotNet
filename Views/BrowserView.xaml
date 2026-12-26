@@ -1,0 +1,22 @@
+<UserControl x:Class="LeagueHelpoWithDotnet.Views.BrowserView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:wv2="clr-namespace:Microsoft.Web.WebView2.Wpf;assembly=Microsoft.Web.WebView2.Wpf">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="2" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <!-- Own row: WebView2 would draw over an overlaid bar -->
+        <Border Background="{StaticResource AccentBrush}">
+            <Border.RenderTransform>
+                <ScaleTransform x:Name="LoadingScale" ScaleX="0" />
+            </Border.RenderTransform>
+        </Border>
+
+        <wv2:WebView2 Grid.Row="1" x:Name="Browser" />
+        <TextBlock Grid.Row="1" x:Name="ErrorText" Margin="24" TextWrapping="Wrap" Visibility="Collapsed"
+                   Foreground="{StaticResource TextHiBrush}" />
+    </Grid>
+</UserControl>
