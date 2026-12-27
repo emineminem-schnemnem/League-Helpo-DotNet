@@ -23,6 +23,9 @@ public partial class BrowserView : UserControl
         _subTab = subTab;
         _isOpgg = isOpgg;
         _openWindow = openWindow;
+        // OP.GG: dark instead of white until the page paints. Same color as BgDeep.
+        // Has to be set before the web view starts.
+        if (isOpgg) Browser.DefaultBackgroundColor = System.Drawing.Color.FromArgb(0x07, 0x0B, 0x14);
         _ = StartAsync(subTab.Url);
     }
 

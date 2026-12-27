@@ -44,3 +44,6 @@ Dockerfile.tmp
 *.deps.json
 **.json.bak
 *.nupkg
+
+# Releases
+releases/
